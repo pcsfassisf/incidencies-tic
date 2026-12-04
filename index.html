@@ -50,8 +50,16 @@
     <header class="bg-indigo-700 text-white shadow-lg sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap justify-between items-center">
             <div class="flex items-center space-x-3">
-                <div class="bg-white text-indigo-700 p-2 rounded-lg shadow-inner font-bold text-xl">
-                    <i class="fa-solid fa-laptop-code"></i>
+                <!-- Contenidor del Logotip del Centre -->
+                <!-- Assegura't que el fitxer "Logotip SFa.png" estigui pujat a la mateixa carpeta del repositori de GitHub que aquest index.html -->
+                <div class="bg-white p-1.5 rounded-xl shadow-md flex items-center justify-center h-12 w-12 sm:h-14 sm:w-14 shrink-0 overflow-hidden">
+                    <img id="school-logo" 
+                         src="Logotip%20SFa.png" 
+                         alt="Logotip CC Sant Francesc d'Assís - Ferreries" 
+                         class="max-h-full max-w-full object-contain"
+                         onerror="this.style.display='none'; document.getElementById('fallback-logo-icon').classList.remove('hidden');">
+                    <!-- Icona alternativa per si la imatge no es troba a la ruta -->
+                    <i id="fallback-logo-icon" class="fa-solid fa-school text-indigo-700 text-xl hidden"></i>
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
@@ -152,7 +160,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Correu electrònic del docent <span class="text-red-500">*</span></label>
-                            <input type="email" id="form-email" required placeholder="Ex: mariahcarey@.com" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <input type="email" id="form-email" required placeholder="Ex: mariahcarey@sfassisf.com" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                         </div>
                     </div>
 
@@ -168,7 +176,7 @@
                                 <option value="Aula desdoblament EI">Aula desdoblament EI</option>
                                 <option value="1r EP">1r EP</option>
                                 <option value="2n EP">2n EP</option>
-                                <option value="3r Ep">3r EP</option>
+                                <option value="3r EP">3r EP</option>
                                 <option value="4t EP">4t EP</option>
                                 <option value="5è EP">5è EP</option>
                                 <option value="6è EP">6è EP</option>
@@ -179,9 +187,9 @@
                                 <option value="Despatx Suport EI/EP">Despatx Suport EI/EP</option>
                                 <option value="Despatx Orientació EI/EP">Despatx Orientació EI/EP</option>
                                 <option value="Direcció">Direcció</option>
-                                <option value="Sala professorat EI/EP">DSala professorat EI/EP</option>
+                                <option value="Sala professorat EI/EP">Sala professorat EI/EP</option>
                                 <option value="Secretaria">Secretaria</option>
-                                <option value="Ssala professsorat ESO">Sala professorat ESO</option>
+                                <option value="Sala professorat ESO">Sala professorat ESO</option>
                                 <option value="1r ESO">1r ESO</option>
                                 <option value="2n ESO">2n ESO</option>
                                 <option value="3r ESO">3r ESO</option>
@@ -207,7 +215,7 @@
                                 <option value="Codey Rocky">Codey Rocky</option>
                                 <option value="mTiny">mTiny</option>
                                 <option value="SAM Labs">Sam Labs</option>
-                                <opton value="mBot2">mBot2</opton>
+                                <option value="mBot2">mBot2</option>
                                 <option value="Impressora 3D">Impressora 3D</option>
                                 <option value="Talladora làser">Talladora làser</option>
                             </select>
@@ -417,6 +425,25 @@
 
     </main>
 
+    <!-- Peu de Pàgina (Autoria i Llicència) -->
+    <footer class="bg-white border-t border-slate-200 mt-auto py-4 text-xs text-slate-600">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="text-center sm:text-left">
+                Desenvolupat per <strong class="font-semibold text-slate-800">Damià Rotger Florit</strong> per a <span class="font-medium text-indigo-700">CC Sant Francesc d'Assís - Ferreries</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" 
+                   target="_blank" 
+                   rel="license noopener noreferrer" 
+                   title="Consulta la llicència Creative Commons Reconeixement-NoComercial-CompartirIgual 4.0 Internacional" 
+                   class="flex items-center gap-2.5 text-slate-600 hover:text-indigo-700 hover:underline transition group">
+                    <img src="by_nc_sa.svg" alt="Llicència Creative Commons BY-NC-SA 4.0" class="h-7 w-auto group-hover:opacity-85 transition" onerror="this.onerror=null; this.src='https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png';">
+                    <span class="font-medium">Llicència CC BY-NC-SA 4.0</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
     <!-- Modal de Detall i Edició d'Incidència -->
     <div id="modal-detail" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
         <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
@@ -447,7 +474,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block font-semibold text-slate-700 mb-1">Estat de la Incidència:</label>
-                            <select id="modal-status-select" class="w-full p-2 border border-slate-300 rounded-lg text-xs bg-white focus:ring-2 focus:ring-indigo-500">
+                            <select id="modal-status-select" onchange="toggleSauEmailInput()" class="w-full p-2 border border-slate-300 rounded-lg text-xs bg-white focus:ring-2 focus:ring-indigo-500">
                                 <option value="Pendent">🔴 Pendent</option>
                                 <option value="En procés">🟡 En procés</option>
                                 <option value="Derivat a SAU">🟣 Derivat a SAU</option>
@@ -459,6 +486,15 @@
                             <label class="block font-semibold text-slate-700 mb-1">Tècnic / Responsable Assignat:</label>
                             <input type="text" id="modal-assignat" placeholder="Ex: Miquel Vives (TIC)" class="w-full p-2 border border-slate-300 rounded-lg text-xs bg-white focus:ring-2 focus:ring-indigo-500">
                         </div>
+                    </div>
+
+                    <!-- Camp condicional per al correu del SAU -->
+                    <div id="modal-sau-email-container" class="hidden bg-purple-50 border border-purple-200 p-3 rounded-xl space-y-1.5">
+                        <label class="block font-semibold text-purple-900 flex items-center gap-1.5">
+                            <i class="fa-solid fa-headset text-purple-600"></i> Correu electrònic del destinatari SAU:
+                        </label>
+                        <input type="email" id="modal-sau-email" placeholder="Ex: suport.sau@proveidor.cat" class="w-full p-2 border border-purple-300 rounded-lg text-xs bg-white focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                        <p class="text-[10px] text-purple-700">S'inclourà la descripció de la incidència i les notes d'actuació per enviar-li.</p>
                     </div>
 
                     <div>
@@ -496,7 +532,13 @@
                 <div><strong>Estat / Avís:</strong> <span id="email-confirm-status" class="font-bold text-slate-900">-</span></div>
             </div>
 
-            <div class="flex flex-col gap-2 pt-2">
+            <!-- Caixa amb el text complet del missatge per revisar o copiar fàcilment -->
+            <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Contingut del missatge:</label>
+                <textarea id="email-confirm-preview" readonly rows="6" class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-[11px] font-mono text-slate-700 focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex flex-col gap-2 pt-1">
                 <a id="email-confirm-btn-gmail" href="#" target="_blank" onclick="closeEmailModal()" class="w-full py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-semibold shadow transition flex items-center justify-center gap-2">
                     <i class="fa-brands fa-google"></i>
                     <span>Obrir a Gmail Web</span>
@@ -529,7 +571,7 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1">PIN d'Accés</label>
                     <input type="password" id="pin-input" placeholder="Clau d'accés" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm text-center tracking-widest font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    <p id="pin-error" class="text-red-500 text-[11px] mt-1 hidden text-center font-medium">PIN incorrecte (predeterminat: 1234).</p>
+                    <p id="pin-error" class="text-red-500 text-[11px] mt-1 hidden text-center font-medium">PIN incorrecte. Torna-ho a provar.</p>
                 </div>
                 <div class="flex space-x-2 pt-2">
                     <button type="button" onclick="closeLoginModal()" class="w-1/2 py-2 border border-slate-300 rounded-xl text-xs font-medium hover:bg-slate-50 transition">Cancel·lar</button>
@@ -582,7 +624,6 @@
         const ADMIN_EMAIL = "andreugenestar@sfassisf.com, damiarf@sfassisf.com, margajaner@sfassisf.com";
         
         // URL de Google Apps Script per sincronitzar amb Google Sheets
-        // Substitueix aquest valor per la URL del teu desplegament
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDy3AF8IX0BDsR2FYduYEgfBlemWbcnzXkjrNb6Urhb7MSykhQM9g4yjgxoAqvJp4k/exec";
 
         let isTICAuthenticated = false;
@@ -786,7 +827,7 @@
 
             document.getElementById('modal-success').classList.remove('hidden');
 
-            // Obrir la modal de correu per enviar la nova incidència a sfassisf@sfassisf.com
+            // Preparar la modal de correu per enviar la nova incidència als administradors
             promptNewIncidentEmail(newTicket);
         }
 
@@ -799,6 +840,7 @@
 
             document.getElementById('email-confirm-to').innerText = ADMIN_EMAIL;
             document.getElementById('email-confirm-status').innerText = "Nova incidència creada";
+            document.getElementById('email-confirm-preview').value = currentEmailText;
             document.getElementById('email-confirm-btn-gmail').href = gmailUrl;
         }
 
@@ -806,6 +848,17 @@
             document.getElementById('modal-success').classList.add('hidden');
             if (currentEmailText) {
                 document.getElementById('modal-email-confirm').classList.remove('hidden');
+            }
+        }
+
+        // Mostra o amaga el camp del correu del SAU segons l'estat seleccionat
+        function toggleSauEmailInput() {
+            const status = document.getElementById('modal-status-select').value;
+            const sauContainer = document.getElementById('modal-sau-email-container');
+            if (status === 'Derivat a SAU') {
+                sauContainer.classList.remove('hidden');
+            } else {
+                sauContainer.classList.add('hidden');
             }
         }
 
@@ -825,6 +878,9 @@
             document.getElementById('modal-status-select').value = ticket.estat;
             document.getElementById('modal-assignat').value = ticket.assignat || '';
             document.getElementById('modal-notes').value = ticket.notes || '';
+            document.getElementById('modal-sau-email').value = ticket.sauEmail || '';
+
+            toggleSauEmailInput();
 
             document.getElementById('modal-detail').classList.remove('hidden');
         }
@@ -843,10 +899,14 @@
                 const newStatus = document.getElementById('modal-status-select').value;
                 const newAssignat = document.getElementById('modal-assignat').value.trim() || 'Sense assignar';
                 const newNotes = document.getElementById('modal-notes').value.trim();
+                const sauEmail = document.getElementById('modal-sau-email').value.trim();
 
                 ticket.estat = newStatus;
                 ticket.assignat = newAssignat;
                 ticket.notes = newNotes;
+                if (newStatus === 'Derivat a SAU') {
+                    ticket.sauEmail = sauEmail;
+                }
 
                 localStorage.setItem('tic_incidencies_data', JSON.stringify(tickets));
 
@@ -858,9 +918,32 @@
                 refreshUI();
 
                 if (oldStatus !== newStatus) {
-                    promptEmailChoice(ticket);
+                    if (newStatus === 'Derivat a SAU') {
+                        promptSauEmailChoice(ticket, sauEmail);
+                    } else {
+                        promptEmailChoice(ticket);
+                    }
                 }
             }
+        }
+
+        // Genera la notificació específica per al SAU amb la incidència i les notes internes
+        function promptSauEmailChoice(ticket, sauEmail) {
+            const recipient = sauEmail || "Correu del SAU (no especificat)";
+            const subject = `[Derivació SAU - Incidència #${ticket.id}] ${ticket.aula} - ${ticket.element}`;
+            const bodyText = `Hola,\r\n\r\nUs derivem la següent incidència TIC des del CC Sant Francesc d'Assís - Ferreries:\r\n\r\n📌 ID Incidència: #${ticket.id}\r\n🏫 Ubicació / Aula: ${ticket.aula}\r\n💻 Element / Dispositiu: ${ticket.element} (Codi: ${ticket.codiEquip})\r\n⚠️ Urgència: ${ticket.urgencia}\r\n👤 Docent que reporta: ${ticket.docent} (${ticket.email})\r\n\r\n📝 Descripció de la incidència:\r\n${ticket.descripcio}\r\n\r\n🛠️ Notes Internes / Actuació Realitzada (Equip TIC):\r\n${ticket.notes || 'Sense actuacions prèvies registrades.'}\r\n\r\nAtentament,\r\nEquip TIC - CC Sant Francesc d'Assís`;
+
+            currentEmailText = `Per a: ${recipient}\nAssumpte: ${subject}\n\n${bodyText.replace(/\r\n/g, '\n')}`;
+
+            const gmailToParam = sauEmail ? encodeURIComponent(sauEmail) : "";
+            const gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + gmailToParam + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
+
+            document.getElementById('email-confirm-to').innerText = recipient;
+            document.getElementById('email-confirm-status').innerText = "Derivat a SAU";
+            document.getElementById('email-confirm-preview').value = currentEmailText;
+            document.getElementById('email-confirm-btn-gmail').href = gmailUrl;
+
+            document.getElementById('modal-email-confirm').classList.remove('hidden');
         }
 
         function promptEmailChoice(ticket) {
@@ -878,6 +961,7 @@
 
             document.getElementById('email-confirm-to').innerText = ticket.email;
             document.getElementById('email-confirm-status').innerText = ticket.estat;
+            document.getElementById('email-confirm-preview').value = currentEmailText;
 
             document.getElementById('email-confirm-btn-gmail').href = gmailUrl;
 
@@ -890,14 +974,32 @@
         }
 
         function copyEmailText() {
-            if (navigator.clipboard && currentEmailText) {
-                navigator.clipboard.writeText(currentEmailText).then(() => {
+            if (!currentEmailText) {
+                showToast("⚠️ No hi ha text per copiar.");
+                return;
+            }
+
+            // Fallback compatible amb iframes (document.execCommand)
+            const textArea = document.createElement("textarea");
+            textArea.value = currentEmailText;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
                     showToast("📋 Text del correu copiat al portapapers!");
                     closeEmailModal();
-                });
-            } else {
-                showToast("⚠️ No s'ha pogut copiar el text.");
+                } else {
+                    showToast("⚠️ No s'ha pogut copiar el text.");
+                }
+            } catch (err) {
+                showToast("⚠️ Error en copiar el text.");
             }
+            document.body.removeChild(textArea);
         }
 
         function deleteTicket() {
